@@ -8,25 +8,25 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
-      include: ['src'],
+      include: ['src/**/*.ts', 'src/**/*.vue'],
       entryRoot: 'src',
       tsconfigPath: './tsconfig.app.json',
-      rollupTypes: true,
+      bundleTypes: true,
       insertTypesEntry: true,
     }),
     {
       name: 'copy-dcts',
       closeBundle() {
         copyFileSync(
-          resolve(__dirname, 'dist/braintree-vue3.d.ts'),
-          resolve(__dirname, 'dist/braintree-vue3.d.cts'),
+          resolve(import.meta.dirname, 'dist/braintree-vue3.d.ts'),
+          resolve(import.meta.dirname, 'dist/braintree-vue3.d.cts'),
         )
       },
     },
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: resolve(import.meta.dirname, 'src/index.ts'),
       name: 'BraintreeVue3',
       formats: ['es', 'cjs'],
       fileName: (format) =>
