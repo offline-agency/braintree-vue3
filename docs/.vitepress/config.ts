@@ -4,6 +4,7 @@ export default defineConfig({
   title: 'braintree-vue3',
   description: 'Vue 3 composable-first wrapper for the Braintree Web SDK',
   base: '/braintree-vue3/',
+  srcExclude: ['**/memory-*.md'],
 
   head: [
     ['link', { rel: 'icon', href: '/braintree-vue3/favicon.ico' }],
