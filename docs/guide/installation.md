@@ -28,12 +28,7 @@ Both are peer dependencies — you must install them separately. This keeps your
 
 ## TypeScript
 
-`braintree-vue3` ships with full TypeScript declarations. The package also applies local augmentations to `braintree-web`'s type definitions (via `declare module 'braintree-web'`) that are missing from `@types/braintree-web@3.96.x` but present in the `braintree-web@3.138+` runtime:
-
-- `HostedFieldsTokenizePayload.binData` — Enhanced BIN data object
-- `HostedFieldsField.supportedCardBrands` — Per-field card brand restrictions
-
-These augmentations are applied automatically when you import from `braintree-vue3`.
+`braintree-vue3` ships with full TypeScript declarations. It relies on the types from `@types/braintree-web` (3.143 or newer recommended), which now include `HostedFieldsTokenizePayload.binData` and `HostedFieldsField.supportedCardBrands`. The package no longer augments `braintree-web`'s type definitions itself.
 
 ## Module formats
 
